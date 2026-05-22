@@ -1,0 +1,62 @@
+<div class="meals-page">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="container">
+      <h1 class="page-title">
+        @if (isSearchMode) {
+          Search results for "<span class="gradient-text">{{ searchQuery }}</span>"
+        } @else {
+          All <span class="gradient-text">Meals</span>
+        }
+      </h1>
+      @if (isSearchMode) {
+        <button class="clear-search" (click)="clearSearch()">
+          ✕ Clear search · Browse categories
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- Category Filter Tabs (only shown when not in search mode) -->
+  @if (!isSearchMode) {
+    <div class="category-tabs-wrap">
+      <div class="container">
+        <div class="category-tabs">
+          @for (cat of categories; track cat.idCategory) {
+            <button
+              class="cat-tab"
+              [class.active]="activeCategory === cat.strCategory"
+              (click)="loadByCategory(cat.strCategory)"
+            >
+              {{ cat.strCategory }}
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Meals Grid -->
+  <div class="container meals-container">
+    @if (loading) {
+      <div class="loading-spinner"></div>
+    } @else if (meals.length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">🍽️</div>
+        <h3>No meals found</h3>
+        <p>Try a different category or search term.</p>
+      </div>
+    } @else {
+      <div class="meals-meta">
+        <span class="meals-count">{{ meals.length }} meals found</span>
+      </div>
+      <div class="meals-grid">
+        @for (meal of meals; track meal.idMeal) {
+          <app-meal-card [meal]="meal" />
+        }
+      </div>
+    }
+  </div>
+
+</div>

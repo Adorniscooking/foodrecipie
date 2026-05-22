@@ -1,0 +1,33 @@
+<div class="fav-page">
+  <div class="page-header">
+    <div class="container">
+      <h1 class="page-title">
+        My <span class="gradient-text">Favourites</span>
+        @if (getCount() > 0) {
+          <span class="count-badge">{{ getCount() }}</span>
+        }
+      </h1>
+      <p class="page-sub">Your saved recipes — ready whenever you are.</p>
+      @if (getCount() > 0) {
+        <button class="clear-btn" (click)="clearAll()">🗑️ Clear All</button>
+      }
+    </div>
+  </div>
+
+  <div class="container">
+    @if (getCount() === 0) {
+      <div class="empty-state">
+        <div class="empty-icon-wrap">❤️</div>
+        <h2>No favourites yet</h2>
+        <p>Start exploring meals and tap the heart to save your favourites here.</p>
+        <a routerLink="/meals" class="btn-primary">Browse Meals →</a>
+      </div>
+    } @else {
+      <div class="fav-grid">
+        @for (meal of favourites(); track meal.idMeal) {
+          <app-meal-card [meal]="meal" />
+        }
+      </div>
+    }
+  </div>
+</div>

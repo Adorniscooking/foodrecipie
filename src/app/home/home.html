@@ -1,0 +1,142 @@
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="hero-content">
+    <span class="hero-pill">🔥 10,000+ Recipes Worldwide</span>
+    <h1 class="hero-title">
+      Discover Recipes<br>
+      <span class="gradient-text">You'll Actually Love</span>
+    </h1>
+    <p class="hero-sub">
+      Explore thousands of authentic recipes from every corner of the world.
+      Cook something extraordinary tonight.
+    </p>
+    <div class="hero-cta">
+      <a routerLink="/meals" class="btn-primary">Browse All Meals →</a>
+      <a routerLink="/favourites" class="btn-outline">My Favourites ❤️</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">10K+</span><span class="stat-label">Recipes</span></div>
+      <div class="stat-div"></div>
+      <div class="stat"><span class="stat-num">14</span><span class="stat-label">Categories</span></div>
+      <div class="stat-div"></div>
+      <div class="stat"><span class="stat-num">30+</span><span class="stat-label">Cuisines</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card-stack">
+      <div class="hero-float-card fc-1">🍜</div>
+      <div class="hero-float-card fc-2">🥗</div>
+      <div class="hero-float-card fc-3">🍕</div>
+      <div class="hero-float-card fc-4">🍣</div>
+      <div class="hero-float-card fc-5">🥘</div>
+      <div class="hero-center-emoji">🍽️</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CATEGORIES ===== -->
+<section class="section categories-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Browse by <span class="gradient-text">Category</span></h2>
+      <p class="section-subtitle">From hearty mains to sweet desserts — find your style</p>
+    </div>
+    <div class="categories-grid">
+      @for (cat of categories; track cat.idCategory) {
+        <a [routerLink]="['/meals']" [queryParams]="{category: cat.strCategory}" class="cat-card">
+          <div class="cat-img-wrap">
+            <img [src]="cat.strCategoryThumb" [alt]="cat.strCategory" loading="lazy" class="cat-img" />
+          </div>
+          <span class="cat-name">{{ cat.strCategory }}</span>
+        </a>
+      }
+    </div>
+    <div class="see-all-wrap">
+      <a routerLink="/meals" class="btn-outline">See All Meals →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MEAL OF THE DAY ===== -->
+@if (mealOfDay) {
+  <section class="section motd-section">
+    <div class="container">
+      <div class="motd-card glass-card">
+        <div class="motd-img-wrap">
+          <img [src]="mealOfDay.strMealThumb" [alt]="mealOfDay.strMeal" class="motd-img" />
+          <div class="motd-badge">🎲 Meal of the Day</div>
+        </div>
+        <div class="motd-content">
+          <span class="motd-label">Today's Pick</span>
+          <h2 class="motd-title">{{ mealOfDay.strMeal }}</h2>
+          <div class="motd-meta">
+            <span class="meta-chip">🍴 {{ mealOfDay.strCategory }}</span>
+            <span class="meta-chip">🌍 {{ mealOfDay.strArea }}</span>
+          </div>
+          <p class="motd-desc">{{ mealOfDay.strInstructions?.slice(0, 180) }}…</p>
+          <a [routerLink]="['/meal', mealOfDay.idMeal]" class="btn-primary">View Full Recipe →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+}
+
+<!-- ===== WHY MEALCRAFT ===== -->
+<section class="section features-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Why <span class="gradient-text">MealCraft?</span></h2>
+      <p class="section-subtitle">Everything you need to cook with confidence</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card glass-card">
+        <div class="feature-icon">🔍</div>
+        <h3>Smart Search</h3>
+        <p>Find any meal by name, ingredient, or cuisine in seconds.</p>
+      </div>
+      <div class="feature-card glass-card">
+        <div class="feature-icon">❤️</div>
+        <h3>Save Favourites</h3>
+        <p>Heart any recipe to save it for later — no account needed.</p>
+      </div>
+      <div class="feature-card glass-card">
+        <div class="feature-icon">🎬</div>
+        <h3>Video Guides</h3>
+        <p>Many recipes include step-by-step YouTube tutorials.</p>
+      </div>
+      <div class="feature-card glass-card">
+        <div class="feature-icon">🌍</div>
+        <h3>Global Cuisines</h3>
+        <p>30+ cuisines from Italian to Japanese — all in one place.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ACCORDION ===== -->
+<section class="section faq-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Frequently Asked <span class="gradient-text">Questions</span></h2>
+      <p class="section-subtitle">Got questions? We've got answers.</p>
+    </div>
+    <div class="accordion">
+      @for (item of faqItems; track $index) {
+        <div class="accordion-item" [class.open]="activeAccordion === $index">
+          <button class="accordion-header" (click)="toggleAccordion($index)">
+            <span>{{ item.q }}</span>
+            <span class="accordion-icon">{{ activeAccordion === $index ? '−' : '+' }}</span>
+          </button>
+          <div class="accordion-body">
+            <p>{{ item.a }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,48 @@
+<nav class="navbar">
+  <div class="nav-container">
+
+    <a class="nav-brand" routerLink="/">
+      <span class="brand-icon">🍽️</span>
+      <span class="brand-text">Meal<span class="brand-accent">Craft</span></span>
+    </a>
+
+    <div class="nav-links" [class.open]="menuOpen">
+      <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="menuOpen=false">Home</a>
+      <a class="nav-link" routerLink="/meals" routerLinkActive="active" (click)="menuOpen=false">Meals</a>
+      <a class="nav-link" routerLink="/contact" routerLinkActive="active" (click)="menuOpen=false">Contact</a>
+    </div>
+
+    <div class="nav-actions">
+      <div class="search-box">
+        <input
+          type="text"
+          [(ngModel)]="searchQuery"
+          placeholder="Search meals…"
+          (keyup.enter)="onSearch()"
+          class="search-input"
+        />
+        <button class="search-btn" (click)="onSearch()" aria-label="Search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+        </button>
+      </div>
+
+      <a class="fav-btn" routerLink="/favourites" aria-label="Favourites">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+        @if (getCount() > 0) {
+          <span class="fav-badge">{{ getCount() }}</span>
+        }
+      </a>
+
+      <button class="menu-toggle" (click)="toggleMenu()" aria-label="Menu">
+        <span [class.open]="menuOpen"></span>
+        <span [class.open]="menuOpen"></span>
+        <span [class.open]="menuOpen"></span>
+      </button>
+    </div>
+
+  </div>
+</nav>

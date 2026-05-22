@@ -1,0 +1,99 @@
+<div class="contact-page">
+  <div class="page-header">
+    <div class="container">
+      <h1 class="page-title">Get in <span class="gradient-text">Touch</span></h1>
+      <p class="page-sub">Have a recipe suggestion or feedback? We'd love to hear from you.</p>
+    </div>
+  </div>
+
+  <div class="container contact-body">
+
+    <div class="contact-grid">
+
+      <!-- Info Side -->
+      <div class="contact-info">
+        <div class="info-card glass-card">
+          <div class="info-icon">🍜</div>
+          <h3>Recipe Requests</h3>
+          <p>Want to see a specific dish? Let us know and we'll add it to the collection.</p>
+        </div>
+        <div class="info-card glass-card">
+          <div class="info-icon">💡</div>
+          <h3>Feedback</h3>
+          <p>Found a bug or have an idea for a feature? Your feedback shapes MealCraft.</p>
+        </div>
+        <div class="info-card glass-card">
+          <div class="info-icon">🤝</div>
+          <h3>Partnerships</h3>
+          <p>Are you a chef or food brand? We'd love to collaborate with you.</p>
+        </div>
+        <div class="contact-emojis">
+          <span>🥗</span><span>🍕</span><span>🍣</span><span>🥘</span><span>🍜</span>
+        </div>
+      </div>
+
+      <!-- Form Side -->
+      <div class="form-side">
+        @if (submitted) {
+          <div class="success-card glass-card">
+            <div class="success-icon">✅</div>
+            <h2>Message Sent!</h2>
+            <p>Thanks for reaching out. We'll get back to you soon.</p>
+          </div>
+        } @else {
+          <form class="contact-form glass-card" (ngSubmit)="onSubmit()" #f="ngForm">
+            <h2 class="form-title">Send a Message</h2>
+
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input
+                id="name"
+                type="text"
+                [(ngModel)]="form.name"
+                name="name"
+                placeholder="Gordon Ramsay"
+                required
+                class="form-input"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input
+                id="email"
+                type="email"
+                [(ngModel)]="form.email"
+                name="email"
+                placeholder="chef@example.com"
+                required
+                class="form-input"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea
+                id="message"
+                [(ngModel)]="form.message"
+                name="message"
+                placeholder="Tell us what's on your mind…"
+                required
+                rows="5"
+                class="form-input form-textarea"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="btn-primary submit-btn"
+              [disabled]="loading || !f.valid"
+            >
+              @if (loading) { Sending… } @else { Send Message 🚀 }
+            </button>
+          </form>
+        }
+      </div>
+
+    </div>
+  </div>
+</div>

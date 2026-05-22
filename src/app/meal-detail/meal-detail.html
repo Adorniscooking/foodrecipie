@@ -1,0 +1,103 @@
+@if (loading) {
+  <div style="padding:5rem 0">
+    <div class="loading-spinner"></div>
+  </div>
+} @else if (!meal) {
+  <div class="not-found">
+    <div style="font-size:4rem">😕</div>
+    <h2>Recipe not found</h2>
+    <a routerLink="/meals" class="btn-primary">Browse Meals</a>
+  </div>
+} @else {
+
+  <!-- Hero -->
+  <div class="detail-hero" [style.background-image]="'url(' + meal.strMealThumb + ')'">
+    <div class="hero-overlay">
+      <div class="container">
+        <a routerLink="/meals" class="back-btn">← Back to Meals</a>
+        <div class="hero-chips">
+          <span class="meta-chip">🍴 {{ meal.strCategory }}</span>
+          @if (meal.strArea) {
+            <span class="meta-chip">🌍 {{ meal.strArea }}</span>
+          }
+          @if (meal.strTags) {
+            @for (tag of meal.strTags.split(','); track tag) {
+              @if (tag.trim()) {
+                <span class="meta-chip tag-chip">{{ tag.trim() }}</span>
+              }
+            }
+          }
+        </div>
+        <h1 class="detail-title">{{ meal.strMeal }}</h1>
+        <button
+          class="fav-hero-btn"
+          [class.is-fav]="isFav()"
+          (click)="toggleFav()"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" [attr.fill]="isFav() ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          {{ isFav() ? 'Saved to Favourites' : 'Save to Favourites' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div class="container detail-body">
+
+    <div class="detail-grid">
+
+      <!-- Ingredients -->
+      <aside class="ingredients-panel glass-card">
+        <h2 class="panel-title">🥘 Ingredients</h2>
+        <ul class="ingredients-list">
+          @for (ing of ingredients; track ing.name) {
+            <li class="ingredient-item">
+              <img
+                [src]="getIngredientImg(ing.name)"
+                [alt]="ing.name"
+                class="ing-img"
+                loading="lazy"
+              />
+              <div class="ing-info">
+                <span class="ing-name">{{ ing.name }}</span>
+                @if (ing.measure) {
+                  <span class="ing-measure">{{ ing.measure }}</span>
+                }
+              </div>
+            </li>
+          }
+        </ul>
+      </aside>
+
+      <!-- Instructions + Video -->
+      <div class="instructions-panel">
+        <h2 class="panel-title">📋 Instructions</h2>
+        <div class="instructions-text">
+          @for (step of meal.strInstructions?.split('\n'); track $index) {
+            @if (step.trim()) {
+              <p>{{ step.trim() }}</p>
+            }
+          }
+        </div>
+
+        @if (youtubeUrl) {
+          <div class="video-section">
+            <h2 class="panel-title">🎬 Video Tutorial</h2>
+            <div class="video-wrap">
+              <iframe
+                [src]="youtubeUrl"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                class="video-iframe"
+              ></iframe>
+            </div>
+          </div>
+        }
+      </div>
+
+    </div>
+  </div>
+}
